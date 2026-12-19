@@ -54,7 +54,7 @@ pnpm measure          # build + both
 ```
 src/
   components/           Window, Sky, Taskbar, Ticker, VisitorCounter, Boot*
-    sections/           Hero, Contact, Cv, Projects, Blog, Footer (draft home)
+    sections/           Hero, Contact, Cv, Projects, Blog (draft home)
     styleguide/         Plate + IngredientDemo
   data/                 UI copy, home copy, styleguide copy, generated measurements
   layouts/Base.astro    head, meta, skin head script, SVG sprite, styles

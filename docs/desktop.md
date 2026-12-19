@@ -22,7 +22,7 @@ Builders read this section. F1 copies it to docs/desktop.md so it survives when 
 | 3 | proyectos | Proyectos | directory_closed-1 | directory_closed-1 | Projects (`#proyectos`) |
 | 4 | blog | Blog.txt | notepad-2 | notepad-1 | Blog (`#blog`) |
 | 5 | pantalla | Pantalla | display_properties-2 | display_properties-1 | new Display window: ThemeSwitch plus a `<noscript>` note |
-| 6 | leeme | Léeme.txt | help_book_small-2 | help_book_small-1 | new Readme window: how to use the desktop, plus the garnish now in Footer.astro |
+| 6 | leeme | Léeme.txt | help_book_small-2 | help_book_small-1 | new Readme window: how to use the desktop |
 | 7 | styleguide | Style guide | world-2 | world-1 | shortcut link to `/styleguide/` (no window) |
 | 8 | papelera | Papelera | recycle_bin_empty-1 | recycle_bin_empty-1 | new Trash window: empty-state copy only |
 
