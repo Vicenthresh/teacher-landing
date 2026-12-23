@@ -112,14 +112,16 @@ function checkHome(url, home) {
       fail(`${who}: href "${href}" is neither #window nor a site path`);
     }
 
-    if (!(key in icons)) {
-      fail(`${who}: key is not in src/data/icons.json`);
+    /* a window with no atlas cell of its own borrows one through data-icon-cell */
+    const cell = a['data-icon-cell'] ?? key;
+    if (!(cell in icons)) {
+      fail(`${who}: ${cell === key ? 'key' : `data-icon-cell "${cell}"`} is not in src/data/icons.json`);
       continue;
     }
     const i = String(a.style ?? '').match(/--i:\s*(\d+)/);
     if (!i) fail(`${who}: no --i in its style`);
     else if (Number(i[1]) >= cells) fail(`${who}: --i:${i[1]} is outside the ${cells}-cell atlas`);
-    else if (Number(i[1]) !== icons[key].i) fail(`${who}: --i:${i[1]} but icons.json says ${icons[key].i}`);
+    else if (Number(i[1]) !== icons[cell].i) fail(`${who}: --i:${i[1]} but icons.json says ${icons[cell].i}`);
   }
 
   /* the 16 px title-bar icons index the same atlas */
@@ -164,6 +166,22 @@ function checkHome(url, home) {
     else if ((path === url) !== ('aria-current' in link)) fail(`${url}: language link "${code}" has the wrong aria-current`);
   }
 
+  /* --- og image: absolute, this locale's file, built --- */
+
+  const metas = tags(home, 'meta').map(attrs);
+  const og = metas.find((m) => m.property === 'og:image');
+  if (!og) fail(`${url}: no <meta property="og:image">`);
+  else {
+    const path = new URL(String(og.content)).pathname;
+    if (path !== `/og/${LOCALES[url]}.png`) fail(`${url}: og:image is ${og.content}, expected /og/${LOCALES[url]}.png`);
+    else if (!existsSync(resolve(dist, path.slice(1)))) fail(`${url}: og:image ${path} is not in dist/ (run \`pnpm og\`)`);
+  }
+  if (!metas.some((m) => m.name === 'twitter:image' && og && m.content === og.content)) fail(`${url}: twitter:image missing or differs from og:image`);
+
+  /* --- testimonials: placeholder entries never reach a built page --- */
+
+  if (/\bdata-placeholder\b/.test(home)) fail(`${url}: a placeholder testimonial is in the built page`);
+
   summary.push(`${url} ${windows.length} windows, ${iconTags.length} icons`);
   return summary;
 }
@@ -177,6 +195,45 @@ const rendered = new Set([...guide.matchAll(/\sid="(ing-[^"]+)"/g)].map((m) => m
 for (const id of wanted) {
   if (!rendered.has(`ing-${id}`)) fail(`/styleguide/: ingredient "${id}" does not render id="ing-${id}"`);
 }
+
+/* --- reduced motion: every animation and transition sits behind
+   prefers-reduced-motion: no-preference, and a reduce block exists --- */
+
+let reduceBlock = false;
+function motionCheck(cssFile) {
+  const css = read(cssFile).replace(/\/\*[\s\S]*?\*\//g, '');
+  const stack = [];
+  let start = 0;
+  let found = 0;
+  for (let i = 0; i < css.length; i++) {
+    const ch = css[i];
+    if (ch === '{') {
+      stack.push(css.slice(start, i).trim());
+      start = i + 1;
+    } else if (ch === '}' || ch === ';') {
+      const decl = css.slice(start, i).trim();
+      start = i + 1;
+      const m = decl.match(/^(animation|animation-name|transition|transition-property|scroll-behavior)\s*:\s*(.+)$/i);
+      const ctx = stack.join(' ').replace(/\s+/g, '');
+      if (m && !stack.some((s) => s.startsWith('@keyframes'))) {
+        const value = m[2].replace(/!important/, '').trim();
+        const inert = /^(none|auto|0s?|initial|unset)$/i.test(value) || (m[1] === 'transition' && /^none\b/.test(value));
+        const guarded = ctx.includes('prefers-reduced-motion:no-preference');
+        if (ctx.includes('prefers-reduced-motion:reduce')) reduceBlock = true;
+        else if (!inert && !guarded) fail(`motion: \`${m[1]}: ${value}\` in "${stack.at(-1)}" is not inside prefers-reduced-motion: no-preference`);
+        if (!inert) found++;
+      }
+      if (ch === '}') stack.pop();
+    }
+  }
+  return found;
+}
+
+const cssFiles = [...new Set([...homeFiles.map(([, file]) => file), guideFile].flatMap((file) =>
+  [...read(file).matchAll(/<link[^>]+rel="stylesheet"[^>]+href="([^"]+)"/g)].map((m) => resolve(dist, m[1].slice(1)))))];
+const motions = cssFiles.reduce((n, file) => n + motionCheck(file), 0);
+if (!reduceBlock) fail('motion: no prefers-reduced-motion: reduce block in the built CSS');
+summaries.push(`${motions} guarded animations/transitions`);
 
 /* --- report --- */
 

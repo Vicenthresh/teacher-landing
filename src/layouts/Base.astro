@@ -19,6 +19,7 @@ const {
 } = Astro.props;
 const canonical = absolute(Astro.url.pathname);
 const ogLocale = { es: 'es_CL', en: 'en_US' }[locale];
+const ogImage = absolute(`/og/${locale}.png`);
 
 // Runs before first paint so a saved skin never flashes aero. Whitelist only;
 // the colours mirror --backdrop-base in tokens.css. Not used on /styleguide.
@@ -55,7 +56,13 @@ const skinScript =
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${config.name} · ${description}`} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImage} />
     <meta name="theme-color" content={doc ? '#08121a' : '#2f9fcf'} />
     {!doc && <script is:inline set:html={skinScript} />}
   </head>
@@ -81,6 +88,9 @@ const skinScript =
       <symbol id="i-sound" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
         <path d="M2.4 6.2h2.2L8 3.4v9.2L4.6 9.8H2.4z" />
         <path d="M10.4 5.8a3 3 0 0 1 0 4.4M12.3 4a5.6 5.6 0 0 1 0 8" />
+      </symbol>
+      <symbol id="i-move" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 1.6v12.8M1.6 8h12.8M6 3.6l2-2 2 2M6 12.4l2 2 2-2M3.6 6l-2 2 2 2M12.4 6l2 2-2 2" />
       </symbol>
       <symbol id="i-globe" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4">
         <circle cx="8" cy="8" r="6.2" />

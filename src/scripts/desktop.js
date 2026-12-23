@@ -48,9 +48,14 @@ const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)')
 
 let audioContext = null;
 let soundOn = store.get('tl:sound') === 'on';
+/* autoplay rule: no AudioContext before the visitor has pressed something */
+let gestured = false;
+for (const type of ['pointerdown', 'keydown']) {
+  document.addEventListener(type, () => (gestured = true), { capture: true });
+}
 
 function beep(kind = 'click') {
-  if (!soundOn) return;
+  if (!soundOn || !gestured) return;
   try {
     const w = /** @type {any} */ (window);
     audioContext ??= new (w.AudioContext || w.webkitAudioContext)();
@@ -69,7 +74,12 @@ function beep(kind = 'click') {
               [880, 0],
               [1174.66, 0.055],
             ]
-          : [[660, 0]];
+          : kind === 'close'
+            ? [
+                [1174.66, 0],
+                [880, 0.055],
+              ]
+            : [[660, 0]];
 
     for (const [freq, delay] of notes) {
       const osc = audioContext.createOscillator();
@@ -118,7 +128,7 @@ for (const win of $$('[data-drag]')) {
 let drag = null;
 
 document.addEventListener('pointerdown', (event) => {
-  if (event.button !== 0 || event.target.closest('button')) return;
+  if (event.button !== 0 || event.target.closest('button:not([data-win="move"])')) return;
   const bar = event.target.closest('.window__bar');
 
   /* a desk window drags by its --x/--y position (see base.css), not a transform */
@@ -195,6 +205,7 @@ document.addEventListener('pointermove', (event) => {
 function endDrag() {
   if (!drag) return;
   drag.win.classList.remove('is-dragging');
+  if (drag.desk) savePos(drag.win);
   drag = null;
 }
 
@@ -231,12 +242,26 @@ function barEdge(win) {
 /* keep a window inside the desk: its whole title bar, never off an edge. Only
    a window that needs it gets an inline --x/--y; the rest follow the CSS
    cascade slot (and its icon-column count) */
-function clampWin(win) {
+function clampWin(win, left = win.offsetLeft, top = win.offsetTop) {
   if (win.hidden || !wideDesk.matches || win.classList.contains('is-max')) return;
-  const x = clamp(win.offsetLeft, 0, Math.max(0, desk.clientWidth - win.offsetWidth));
-  const y = clamp(win.offsetTop, 0, Math.max(0, desk.clientHeight - barEdge(win)));
+  const x = clamp(left, 0, Math.max(0, desk.clientWidth - win.offsetWidth));
+  const y = clamp(top, 0, Math.max(0, desk.clientHeight - barEdge(win)));
   if (x !== win.offsetLeft) win.style.setProperty('--x', `${x}px`);
   if (y !== win.offsetTop) win.style.setProperty('--y', `${y}px`);
+}
+
+/* where each window was moved to, for this browser session */
+const positions = (() => {
+  try {
+    return JSON.parse(store.session('tl:pos') || '{}');
+  } catch {
+    return {};
+  }
+})();
+
+function savePos(win) {
+  positions[win.dataset.app] = [win.offsetLeft, win.offsetTop];
+  store.setSession('tl:pos', JSON.stringify(positions));
 }
 
 function toggleMax(win, on = !win.classList.contains('is-max')) {
@@ -295,6 +320,7 @@ function minimizeWindow(app) {
   setShown(win, false);
   win.classList.add('is-min');
   win.classList.remove('is-active');
+  beep('close');
   /* the hash would still name this window: a later #app link must reopen it */
   if (location.hash === `#${app}`) history.replaceState(null, '', location.pathname + location.search);
   const top = deskOpen().sort((a, b) => a.style.zIndex - b.style.zIndex).pop();
@@ -337,6 +363,11 @@ function openWindow(app, { focus = true, sync = true } = {}) {
     /* a fresh open goes to its cascade slot, not where it was last dragged */
     win.style.removeProperty('--x');
     win.style.removeProperty('--y');
+    const saved = positions[app];
+    if (saved && wideDesk.matches) {
+      win.style.setProperty('--x', `${saved[0]}px`);
+      win.style.setProperty('--y', `${saved[1]}px`);
+    }
     setShown(win, true);
   }
   clampWin(win);
@@ -344,7 +375,10 @@ function openWindow(app, { focus = true, sync = true } = {}) {
   syncGrid();
   /* the desk never scrolls: undo any scroll a fragment jump may have caused */
   desk.scrollTo(0, 0);
-  if (focus) win.focus({ preventScroll: true });
+  if (focus) {
+    win.focus({ preventScroll: true });
+    beep('open');
+  }
   if (sync) history.replaceState(null, '', `#${app}`);
 }
 
@@ -352,6 +386,7 @@ function closeWindow(app) {
   const win = deskWin(app);
   if (!win || (win.hidden && !isMin(win))) return;
   dismiss(win);
+  beep('close');
   const top = deskOpen().sort((a, b) => a.style.zIndex - b.style.zIndex).pop();
   if (top) activate(top);
   else syncTasks();
@@ -471,6 +506,26 @@ if (desk) {
     if (win && !win.classList.contains('is-active')) activate(win);
   });
 
+  /* focus moving into a window (Tab, a link inside it) raises it too */
+  desk.addEventListener('focusin', (event) => {
+    const win = event.target.closest('.desk > .window');
+    if (win && !win.hidden && !win.classList.contains('is-active')) activate(win);
+  });
+
+  /* keyboard move: the move button takes the arrow keys (Shift: bigger steps) */
+  const STEPS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+  desk.addEventListener('keydown', (event) => {
+    const step = STEPS[event.key];
+    const btn = step && event.target.closest('[data-win="move"]');
+    if (!btn || event.altKey || event.ctrlKey || event.metaKey) return;
+    event.preventDefault();
+    const win = btn.closest('.window');
+    if (!wideDesk.matches || win.classList.contains('is-max')) return;
+    const d = event.shiftKey ? 64 : 16;
+    clampWin(win, win.offsetLeft + step[0] * d, win.offsetTop + step[1] * d);
+    savePos(win);
+  });
+
   /* double-click a title bar: maximise / restore (phone mode has no max) */
   desk.addEventListener('dblclick', (event) => {
     const bar = event.target.closest('.window__bar');
@@ -559,6 +614,7 @@ document.addEventListener('click', (event) => {
     const win = control.closest('.window');
     if (!win) return;
     const action = control.dataset.win;
+    if (action === 'move') return;
 
     /* a desk window closes here, before the legacy [data-windows] path */
     if (action === 'close' && win.closest('[data-desk]')) {
@@ -778,7 +834,8 @@ document.addEventListener('click', (event) => {
     return;
   }
 
-  if (soundOn && event.target.closest('button, .taskbar__nav a, .startmenu a')) {
+  /* windows, tasks and the start button have their own open/close cues */
+  if (soundOn && event.target.closest('button:not([data-win="min"], [data-win="close"], [data-task], [data-start])')) {
     beep('click');
   }
 });

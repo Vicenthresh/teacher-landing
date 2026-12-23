@@ -13,6 +13,7 @@
     "preview": "astro preview",
     "astro": "astro",
     "icons": "python3 -I scripts/icons.py",
+    "og": "node scripts/og.mjs",
     "measure:contrast": "node scripts/contrast.mjs",
     "measure:weight": "node scripts/weight.mjs",
     "check:desk": "node scripts/desk-check.mjs",

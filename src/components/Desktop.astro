@@ -1,6 +1,6 @@
 ---
 import DeskIcon from './DeskIcon.astro';
-import { copy } from '../i18n';
+import { copy, testimonials } from '../i18n';
 
 const { site, home } = copy(Astro.currentLocale);
 
@@ -8,14 +8,16 @@ const { site, home } = copy(Astro.currentLocale);
    section windows (the default slot). Hero must be the LAST window so the
    no-JS :target rules in base.css can show it by default. */
 const { desk } = home;
-const icons = [
+const quotes = testimonials(Astro.currentLocale);
+const icons: { name: keyof typeof desk.icons; href: string; cell?: 'leeme' }[] = [
   { name: 'inicio', href: '#inicio' },
   { name: 'contacto', href: '#contacto' },
   { name: 'cv', href: '#cv' },
   { name: 'proyectos', href: '#proyectos' },
   { name: 'blog', href: '#blog' },
+  ...(quotes.items.length ? [{ name: 'testimonios' as const, href: '#testimonios', cell: 'leeme' as const }] : []),
   { name: 'styleguide', href: '/styleguide/' },
-] as const;
+];
 ---
 
 <main id="main" class="desk" data-desk>
@@ -25,7 +27,7 @@ const icons = [
       {
         icons.map((icon) => (
           <li>
-            <DeskIcon name={icon.name} href={icon.href} label={desk.icons[icon.name]} />
+            <DeskIcon name={icon.name} cell={icon.cell} href={icon.href} label={desk.icons[icon.name]} />
           </li>
         ))
       }

@@ -16,6 +16,7 @@ pnpm measure        # build + contrast audit + weight budget + check:desk (the f
 ```
 
 `pnpm icons` regenerates the icon atlases from `.assets/` (needs Python + Pillow; never run by build).
+`pnpm og` regenerates `public/og/{es,en}.png` from the aero tokens, `config.json` name and site description (needs `rsvg-convert`; commit the PNGs).
 
 ## Layout
 
@@ -26,6 +27,8 @@ pnpm measure        # build + contrast audit + weight budget + check:desk (the f
   missing key fails `astro check`.
 - `src/data/config.json`: working name (`Teacher Landing`) and site URL. The one place to
   change them; `astro.config.mjs` reads the URL for canonical/hreflang.
+- Testimonials: `home.*.json` → `testimonials`. Entries with `placeholder: true` never build; the window,
+  desk icon and nav link appear only when `show: true` and a real entry exists (dev shows the placeholders).
 - `src/styles/tokens.css` is the token layer (aero, xp, 90s, y2k skins + shared `:root`);
   `src/styles/base.css` reads tokens only. `src/scripts/desktop.js` is all the JS.
 

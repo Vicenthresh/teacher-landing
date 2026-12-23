@@ -82,6 +82,18 @@ const iconHref = icon.startsWith('px-') ? `#${icon}` : `#i-${icon}`;
               ×
             </a>
           )}
+          {nojsClose && (
+            <button
+              class="winbtn winbtn--move"
+              type="button"
+              data-win="move"
+              aria-label={site.window.move}
+              title={site.window.move}
+              hidden
+            >
+              <svg aria-hidden="true" focusable="false"><use href="#i-move" /></svg>
+            </button>
+          )}
           <button
             class="winbtn"
             type="button"

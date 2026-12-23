@@ -44,7 +44,8 @@
   "window": {
     "min": "Minimise window",
     "max": "Maximise window",
-    "close": "Close window"
+    "close": "Close window",
+    "move": "Move window: arrow keys (Shift for bigger steps)"
   },
   "boot": {
     "title": "MISS JAVI",

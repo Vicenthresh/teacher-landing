@@ -7,7 +7,8 @@
       "cv": "CV.doc",
       "proyectos": "Projects",
       "blog": "Blog.txt",
-      "styleguide": "Style guide"
+      "styleguide": "Style guide",
+      "testimonios": "Reviews"
     }
   },
   "hero": {
@@ -116,6 +117,31 @@
         "dateLabel": "20 Dec 2025",
         "excerpt": "Placeholder summary about songs and vocabulary. It gets replaced later.",
         "isNew": false
+      }
+    ]
+  },
+  "testimonials": {
+    "id": "testimonios",
+    "show": false,
+    "windowTitle": "Testimonials.txt",
+    "heading": "What my students say",
+    "listLabel": "Testimonials",
+    "nav": "Testimonials",
+    "placeholderBadge": "[sample]",
+    "items": [
+      {
+        "id": "ejemplo-1",
+        "placeholder": true,
+        "quote": "[Sample testimonial: not a real quote] What a student says about their lessons goes here.",
+        "name": "[Sample name]",
+        "context": "[sample context]"
+      },
+      {
+        "id": "ejemplo-2",
+        "placeholder": true,
+        "quote": "[Sample testimonial: not a real quote] A second filler text to see how two quotes look.",
+        "name": "[Sample name]",
+        "context": "[sample context]"
       }
     ]
   },

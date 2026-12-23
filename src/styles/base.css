@@ -2499,6 +2499,58 @@ strong {
   white-space: nowrap;
 }
 
+/* ------------------------------------------------- home: testimonials */
+/* Cards on the audited card pair. Placeholder entries only render in dev. */
+
+.quotes__heading {
+  margin: 0 0 var(--space-3);
+}
+
+.quotes__list {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.quote {
+  padding: var(--space-3) var(--space-4);
+  color: var(--card-ink);
+  background: var(--card-bg);
+  border: 1px solid var(--panel-edge);
+  border-radius: var(--radius-panel);
+}
+
+[data-skin='90s'] .quote {
+  border-radius: 0;
+}
+
+.quote__text {
+  margin: 0;
+}
+
+.quote__text p {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.quote__who {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-2) 0 0;
+  font-size: var(--fs-sm);
+}
+
+.quote__name {
+  font-weight: 700;
+}
+
+.quote__badge {
+  font-weight: 700;
+}
+
 /* --------------------------------------------------------- home: blog */
 /* Notepad window: article cards on the audited card pair, the "Leer"
    link is a prevented demo anchor, isNew posts get the blinking badge. */
@@ -2742,6 +2794,26 @@ a.winbtn {
   text-decoration: none;
 }
 
+.winbtn--move {
+  cursor: var(--cursor-move), grab;
+}
+
+.winbtn--move svg {
+  width: 14px;
+  height: 14px;
+}
+
+.desk > .window.is-max .winbtn--move {
+  display: none;
+}
+
+/* opening (and restoring) a desk window: a short settle, only for those who welcome motion */
+@media (prefers-reduced-motion: no-preference) {
+  html.has-desk .desk > .window:not([hidden]) {
+    animation: window-open 140ms var(--ease);
+  }
+}
+
 .taskbar__tasks {
   display: flex;
   flex: 1 1 auto;
@@ -2973,6 +3045,10 @@ html.has-desk .desk > .window:not([hidden]) {
     --n: 7;
     --w: 22rem;
   }
+
+  .desk > [data-app='testimonios'] {
+    --w: 30rem;
+  }
 }
 
 @media (min-width: 48rem) and (min-height: 34.5rem) {
@@ -3016,6 +3092,7 @@ html.has-desk .desk > .window:not([hidden]) {
     border-radius: 0;
   }
 
+  .desk .window [data-win='move'],
   .desk .window [data-win='min'],
   .desk .window [data-win='max'] {
     display: none;

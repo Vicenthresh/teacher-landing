@@ -10,9 +10,12 @@ import Contact from './sections/Contact.astro';
 import Cv from './sections/Cv.astro';
 import Projects from './sections/Projects.astro';
 import Blog from './sections/Blog.astro';
-import { copy } from '../i18n';
+import Testimonials from './sections/Testimonials.astro';
+import { copy, testimonials } from '../i18n';
 
 const { site } = copy(Astro.currentLocale);
+const quotes = testimonials(Astro.currentLocale);
+const nav = quotes.items.length ? [...site.taskbar.nav, { label: quotes.nav, href: `#${quotes.id}` }] : site.taskbar.nav;
 ---
 
 <Base>
@@ -22,10 +25,11 @@ const { site } = copy(Astro.currentLocale);
     <Cv />
     <Projects />
     <Blog />
+    <Testimonials />
     <!-- Hero stays LAST: with no #target, base.css shows it by default (sibling rule) -->
     <Hero />
   </Desktop>
-  <Taskbar idSuffix="home" nav={site.taskbar.nav} fixed tasks>
+  <Taskbar idSuffix="home" nav={nav} fixed tasks>
     <ThemeSwitch slot="tray" />
   </Taskbar>
   <BootScreen mode="auto" />

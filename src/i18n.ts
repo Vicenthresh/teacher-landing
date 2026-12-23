@@ -20,3 +20,10 @@ export function copy(value?: string) {
 export const localePath = (locale: Locale) => (locale === 'es' ? '/' : `/${locale}/`);
 
 export const absolute = (path: string) => new URL(path, config.url).href;
+
+/* testimonials publish only real entries, and only once `show` is on; dev shows the placeholders */
+export function testimonials(value?: string) {
+  const t = copy(value).home.testimonials;
+  const items = import.meta.env.DEV ? t.items : t.show ? t.items.filter((item) => !item.placeholder) : [];
+  return { ...t, items };
+}

@@ -3,7 +3,9 @@ import icons from '../data/icons.json';
 
 interface Props {
   /** key in icons.json: picks the atlas cell */
-  name: keyof typeof icons;
+  name: string;
+  /** atlas cell when the name has none of its own */
+  cell?: keyof typeof icons;
   label: string;
   href: string;
   /** a purely visual copy (styleguide plates): hidden from AT and out of the tab order */
@@ -11,14 +13,15 @@ interface Props {
   class?: string;
 }
 
-const { name, label, href, decorative = false, class: className } = Astro.props;
-const { i } = icons[name];
+const { name, cell, label, href, decorative = false, class: className } = Astro.props;
+const { i } = icons[cell ?? (name as keyof typeof icons)];
 ---
 
 <a
   class:list={['desk-icon', className]}
   href={href}
   data-desk-icon={name}
+  data-icon-cell={cell}
   style={`--i:${i}`}
   aria-hidden={decorative ? 'true' : undefined}
   tabindex={decorative ? -1 : undefined}

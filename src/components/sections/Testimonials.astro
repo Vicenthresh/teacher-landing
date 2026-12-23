@@ -1,0 +1,38 @@
+---
+import Window from '../Window.astro';
+import { testimonials } from '../../i18n';
+
+const t = testimonials(Astro.currentLocale);
+---
+
+{
+  t.items.length > 0 && (
+    <Window
+      id={t.id}
+      title={t.windowTitle}
+      icon="px-star"
+      class="quotes"
+      app={t.id}
+      atlasIcon="leeme"
+      nojsClose
+    >
+      <h3 class="display quotes__heading">{t.heading}</h3>
+      <ul class="quotes__list" aria-label={t.listLabel}>
+        {
+          t.items.map((item) => (
+            <li class="quote" data-placeholder={item.placeholder ? '' : undefined}>
+              <blockquote class="quote__text">
+                <p>{item.quote}</p>
+              </blockquote>
+              <p class="quote__who">
+                {item.placeholder && <span class="quote__badge mono">{t.placeholderBadge}</span>}
+                <span class="quote__name">{item.name}</span>
+                <span class="quote__context">{item.context}</span>
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+    </Window>
+  )
+}
