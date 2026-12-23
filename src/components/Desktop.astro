@@ -1,7 +1,8 @@
 ---
 import DeskIcon from './DeskIcon.astro';
-import home from '../data/home.es.json';
-import site from '../data/site.es.json';
+import { copy } from '../i18n';
+
+const { site, home } = copy(Astro.currentLocale);
 
 /* The desk: a fixed, non-scrolling surface holding the icon grid and the
    section windows (the default slot). Hero must be the LAST window so the

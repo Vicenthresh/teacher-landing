@@ -1,30 +1,5 @@
 ---
-import Base from '../layouts/Base.astro';
-import Backdrop from '../components/Backdrop.astro';
-import Desktop from '../components/Desktop.astro';
-import Taskbar from '../components/Taskbar.astro';
-import ThemeSwitch from '../components/ThemeSwitch.astro';
-import BootScreen from '../components/BootScreen.astro';
-import Hero from '../components/sections/Hero.astro';
-import Contact from '../components/sections/Contact.astro';
-import Cv from '../components/sections/Cv.astro';
-import Projects from '../components/sections/Projects.astro';
-import Blog from '../components/sections/Blog.astro';
-import site from '../data/site.es.json';
+import Home from '../components/Home.astro';
 ---
 
-<Base title={site.brand}>
-  <Backdrop />
-  <Desktop>
-    <Contact />
-    <Cv />
-    <Projects />
-    <Blog />
-    <!-- Hero stays LAST: with no #target, base.css shows it by default (sibling rule) -->
-    <Hero />
-  </Desktop>
-  <Taskbar idSuffix="home" nav={site.taskbar.nav} fixed tasks>
-    <ThemeSwitch slot="tray" />
-  </Taskbar>
-  <BootScreen mode="auto" />
-</Base>
+<Home />

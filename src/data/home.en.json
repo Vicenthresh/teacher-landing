@@ -1,0 +1,130 @@
+{
+  "desk": {
+    "navLabel": "Desktop icons",
+    "icons": {
+      "inicio": "Home",
+      "contacto": "Contact",
+      "cv": "CV.doc",
+      "proyectos": "Projects",
+      "blog": "Blog.txt",
+      "styleguide": "Style guide"
+    }
+  },
+  "hero": {
+    "id": "inicio",
+    "windowTitle": "Miss Javi · home.exe",
+    "name": "Miss Javi",
+    "kicker": "[sample text] English teacher",
+    "tagline": "English without fear, at your pace (working tagline).",
+    "intro": "Placeholder text: a short, friendly introduction to the teacher goes here, no fine print. All of this is a draft to test the desktop design.",
+    "ctaPrimary": "Message me",
+    "ctaSecondary": "See the projects",
+    "avatarLabel": "Sample pixel-art avatar (no real photo)"
+  },
+  "contact": {
+    "id": "contacto",
+    "windowTitle": "Contact · chat",
+    "chatLabel": "Sample conversation",
+    "lines": [
+      { "from": "in", "text": "Hi! I'm a sample message 👋" },
+      { "from": "out", "text": "Hi, I'd like to practise English (placeholder text)." },
+      { "from": "in", "text": "Tell me your level and we'll make a plan. This is a draft." },
+      { "from": "out", "text": "Great, sounds perfect! (made-up conversation)" }
+    ],
+    "cta": "Message me on WhatsApp",
+    "ctaNote": "Demo button: it doesn't open a chat yet.",
+    "demo": true
+  },
+  "cv": {
+    "id": "cv",
+    "windowTitle": "CV.DOC",
+    "fileName": "CV-miss-javi-sample.doc",
+    "heading": "Résumé (draft)",
+    "timelineLabel": "Sample timeline",
+    "timeline": [
+      { "when": "20XX – now", "what": "Private lessons (placeholder)" },
+      { "when": "20XX – 20XX", "what": "Conversation workshop (placeholder)" },
+      { "when": "20XX", "what": "Sample certificate (not real)" },
+      { "when": "20XX", "what": "Made-up studies for the draft" }
+    ],
+    "download": "Download CV",
+    "downloadNote": "Demo button: there's no file yet.",
+    "demo": true
+  },
+  "projects": {
+    "id": "proyectos",
+    "windowTitle": "My projects",
+    "listLabel": "Sample project folder",
+    "items": [
+      {
+        "id": "club",
+        "title": "Conversation club",
+        "icon": "folder",
+        "blurb": "Placeholder text: relaxed meetups to chat in English.",
+        "tags": ["sample", "conversation", "group"]
+      },
+      {
+        "id": "cuentos",
+        "title": "Stories and songs",
+        "icon": "book",
+        "blurb": "Placeholder text: learning vocabulary with stories and music.",
+        "tags": ["sample", "kids", "reading"]
+      },
+      {
+        "id": "examen",
+        "title": "Exam prep",
+        "icon": "star",
+        "blurb": "Placeholder text: guided practice for a certification exam.",
+        "tags": ["sample", "exam"]
+      },
+      {
+        "id": "empresa",
+        "title": "English for work",
+        "icon": "floppy",
+        "blurb": "Placeholder text: emails, meetings and presentations in English.",
+        "tags": ["sample", "work", "online"]
+      }
+    ]
+  },
+  "posts": {
+    "id": "blog",
+    "windowTitle": "Notepad · blog.txt",
+    "listLabel": "Sample posts",
+    "read": "Read",
+    "newLabel": "NEW!",
+    "items": [
+      {
+        "id": "primeros-pasos",
+        "title": "First steps (sample post)",
+        "date": "2026-01-15",
+        "dateLabel": "15 Jan 2026",
+        "excerpt": "Placeholder text showing what a post summary would look like on the blog.",
+        "isNew": true
+      },
+      {
+        "id": "errores-comunes",
+        "title": "Common mistakes (sample post)",
+        "date": "2026-01-08",
+        "dateLabel": "8 Jan 2026",
+        "excerpt": "Another made-up summary: short tips for better practice would go here.",
+        "isNew": false
+      },
+      {
+        "id": "musica",
+        "title": "Learning with music (sample post)",
+        "date": "2025-12-20",
+        "dateLabel": "20 Dec 2025",
+        "excerpt": "Placeholder summary about songs and vocabulary. It gets replaced later.",
+        "isNew": false
+      }
+    ]
+  },
+  "garnish": {
+    "newBadge": "NEW!",
+    "construction": "UNDER CONSTRUCTION (draft)",
+    "badges": ["made with love", "best at 800×600", "no cookies"],
+    "backToTop": "▲ back to top",
+    "glitterLabel": "decorative sparkles",
+    "footer": "Sample site · all content is placeholder"
+  }
+}

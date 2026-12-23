@@ -1,6 +1,8 @@
 ---
 import VisitorCounter from './VisitorCounter.astro';
-import site from '../data/site.es.json';
+import { copy, LOCALES, localePath } from '../i18n';
+
+const { site, locale } = copy(Astro.currentLocale);
 
 interface Props {
   idSuffix: string;
@@ -8,7 +10,6 @@ interface Props {
   base?: number;
   startOpen?: boolean;
   demo?: boolean;
-  langEnabled?: boolean;
   soundOn?: boolean;
   /** pin to the viewport bottom on a real page (plates keep it in flow) */
   fixed?: boolean;
@@ -22,7 +23,6 @@ const {
   base = site.counter.base,
   startOpen = false,
   demo = false,
-  langEnabled = false,
   soundOn = false,
   fixed = false,
   tasks = false,
@@ -84,17 +84,24 @@ const link = (item: { label: string; href: string }) => ({
       <span class="traybtn__led" aria-hidden="true"></span>
     </button>
 
-    <span class="taskbar__lang">
-      <a href="/" aria-current="page">ES</a>
-      <span aria-hidden="true">/</span>
+    <span class="taskbar__lang" role="group" aria-label={site.taskbar.langLabel}>
       {
-        langEnabled ? (
-          <a href="/en/">EN</a>
-        ) : (
-          <span aria-disabled="true" title={site.taskbar.langOff}>
-            EN
-          </span>
-        )
+        LOCALES.map((l, n) => (
+          <>
+            {n > 0 && <span aria-hidden="true">/</span>}
+            <a
+              href={demo ? '#' : localePath(l)}
+              hreflang={l}
+              lang={l}
+              aria-label={site.taskbar.langNames[l]}
+              aria-current={l === locale ? 'page' : undefined}
+              data-lang={demo ? undefined : l}
+              data-demo={demo ? '' : undefined}
+            >
+              {l.toUpperCase()}
+            </a>
+          </>
+        ))
       }
     </span>
 

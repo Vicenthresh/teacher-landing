@@ -1,5 +1,7 @@
 ---
-import site from '../data/site.es.json';
+import { copy } from '../i18n';
+
+const { site } = copy(Astro.currentLocale);
 ---
 
 <div class="boot__panel">

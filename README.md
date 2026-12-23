@@ -40,7 +40,7 @@ plays once per session and these shots show the settled desktop.
 
 ```sh
 pnpm install
-pnpm dev              # http://localhost:4321 — / and /styleguide/
+pnpm dev              # http://localhost:4321 — /, /en/ and /styleguide/
 pnpm build            # astro check && astro build
 pnpm preview          # production build, for Lighthouse
 
@@ -78,7 +78,8 @@ docs/screenshots/       README captures (home + styleguide)
 - No component library, no CSS framework, no animation library.
 - Copy and prices live in content files (`src/data/` now, `src/content/` in Phase 2),
   never in `.astro` markup.
-- Spanish is the default locale (`/`), English under `/en/`.
+- Spanish is the default locale (`/`), English under `/en/` (copy in `src/data/*.en.json`,
+  read through `src/i18n.ts`). Working name and site URL live in `src/data/config.json`.
 - Effects are added to the styleguide first, then to a section.
 - Every text pair on a gradient or translucent surface has to pass AA in
   `src/data/contrast.json` before it ships.

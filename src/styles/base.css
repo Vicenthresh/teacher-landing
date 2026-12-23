@@ -1445,20 +1445,25 @@ strong {
 }
 
 .taskbar__lang a {
+  display: inline-flex;
+  align-items: center;
+  min-width: 24px;
+  min-height: 24px;
+  justify-content: center;
   color: var(--tray-ink);
   text-decoration: none;
-  padding: 3px 2px;
+  padding: 2px 3px;
+  border-radius: 3px;
+}
+
+.taskbar__lang a:hover {
+  background: var(--tray-hover);
 }
 
 .taskbar__lang a[aria-current='page'] {
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 3px;
-}
-
-.taskbar__lang [aria-disabled='true'] {
-  opacity: 0.55;
-  text-decoration: line-through;
 }
 
 .traybtn {
@@ -1573,6 +1578,13 @@ strong {
   .counter {
     font-size: 0.58rem;
     padding: 4px 6px;
+  }
+}
+
+/* a phone taskbar keeps start, skins, sound and language; the counter is garnish */
+@container (max-width: 420px) {
+  .taskbar .counter {
+    display: none;
   }
 }
 
@@ -1741,11 +1753,12 @@ strong {
   z-index: 200;
   display: grid;
   place-items: center;
+  align-content: center;
   padding: var(--space-4);
   background:
-    radial-gradient(80% 60% at 50% 20%, #123345 0%, rgba(18, 51, 69, 0) 70%),
-    #03101a;
-  color: #e6f6ff;
+    radial-gradient(80% 60% at 50% 20%, var(--boot-glow) 0%, transparent 70%),
+    var(--boot-bg);
+  color: var(--boot-ink);
   cursor: var(--cursor-arrow), auto;
 }
 
@@ -1762,24 +1775,24 @@ strong {
   font-family: var(--font-display);
   font-size: clamp(1.4rem, 7vw, 2.4rem);
   letter-spacing: 0.04em;
-  color: #eafaff;
+  color: var(--boot-ink);
   text-shadow:
-    0 1px 0 #7fd3ff,
-    0 0 22px rgba(127, 211, 255, 0.55);
+    0 1px 0 var(--boot-halo),
+    0 0 22px color-mix(in srgb, var(--boot-halo) 55%, transparent);
   margin-bottom: var(--space-5);
 }
 
 .boot__line {
   margin-bottom: var(--space-2);
   font-size: 0.85rem;
-  color: #a9d6ea;
+  color: var(--boot-soft);
 }
 
 .boot__bar {
   height: 12px;
-  border: 1px solid #4d7f96;
+  border: 1px solid var(--boot-edge);
   border-radius: 2px;
-  background: #02131c;
+  background: var(--boot-well);
   box-shadow: inset 0 1px 3px #000;
   overflow: hidden;
 }
@@ -1791,7 +1804,7 @@ strong {
   transform-origin: left center;
   background:
     repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.28) 0 4px, transparent 4px 10px),
-    linear-gradient(180deg, #8fe6ff, #1673ad);
+    var(--boot-fill);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1809,8 +1822,29 @@ strong {
 .boot__foot {
   margin-top: var(--space-4);
   font-size: 0.7rem;
-  color: #7fb3c9;
+  color: var(--boot-mute);
   letter-spacing: 0.06em;
+}
+
+.boot__skip {
+  margin-top: var(--space-5);
+  min-height: 32px;
+  padding: 4px 14px;
+  font: 700 var(--fs-xs) / 1 var(--font-ui);
+  color: var(--boot-ink);
+  background: var(--boot-well);
+  border: 1px solid var(--boot-edge);
+  border-radius: var(--radius-btn);
+  cursor: pointer;
+}
+
+.boot__skip:hover {
+  border-color: var(--boot-halo);
+}
+
+.boot__skip:focus-visible {
+  outline: 2px solid var(--boot-halo);
+  outline-offset: 3px;
 }
 
 /* --------------------------------------------------------- doc pieces */
@@ -2715,6 +2749,13 @@ a.winbtn {
   gap: 4px;
   min-width: 0;
   overflow: hidden;
+}
+
+/* phone mode shows one full-screen window with its own close: no strip */
+@container (max-width: 540px) {
+  .taskbar__tasks {
+    display: none;
+  }
 }
 
 /* JS on: the strip of window buttons replaces the section anchors in the bar

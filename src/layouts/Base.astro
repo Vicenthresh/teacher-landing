@@ -1,22 +1,24 @@
 ---
 import '../styles/tokens.css';
 import '../styles/base.css';
+import { copy, LOCALES, localePath, absolute } from '../i18n';
 
 interface Props {
-  title: string;
+  title?: string;
   description?: string;
-  lang?: string;
   bodyClass?: string;
   doc?: boolean;
 }
 
+const { site, locale, config } = copy(Astro.currentLocale);
 const {
-  title,
-  description = 'Clases de inglés online y presenciales · English teacher, Chile',
-  lang = 'es',
+  title = `${site.brand} · ${config.name}`,
+  description = site.description,
   bodyClass,
   doc = false,
 } = Astro.props;
+const canonical = absolute(Astro.url.pathname);
+const ogLocale = { es: 'es_CL', en: 'en_US' }[locale];
 
 // Runs before first paint so a saved skin never flashes aero. Whitelist only;
 // the colours mirror --backdrop-base in tokens.css. Not used on /styleguide.
@@ -27,7 +29,7 @@ const skinScript =
 ---
 
 <!doctype html>
-<html lang={lang} data-skin="aero">
+<html lang={locale} data-skin="aero">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -41,6 +43,15 @@ const skinScript =
     />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {
+      !doc &&
+        LOCALES.map((l) => <link rel="alternate" hreflang={l} href={absolute(localePath(l))} />)
+    }
+    {!doc && <link rel="alternate" hreflang="x-default" href={absolute(localePath('es'))} />}
+    <meta property="og:site_name" content={config.name} />
+    <meta property="og:locale" content={ogLocale} />
+    <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -49,7 +60,7 @@ const skinScript =
     {!doc && <script is:inline set:html={skinScript} />}
   </head>
   <body class:list={[doc && 'doc', bodyClass]}>
-    <a class="skip-link" href="#main">Saltar al contenido</a>
+    <a class="skip-link" href="#main">{site.skipLink}</a>
 
     <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
       <symbol id="i-computer" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">

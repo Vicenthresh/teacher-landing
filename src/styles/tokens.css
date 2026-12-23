@@ -544,6 +544,17 @@
   --stage-radius: 18px;
   --ease: cubic-bezier(0.2, 0.7, 0.25, 1);
 
+  /* boot screen: one dark curtain for every skin */
+  --boot-bg: #03101a;
+  --boot-glow: #123345;
+  --boot-ink: #eafaff;
+  --boot-soft: #a9d6ea;
+  --boot-mute: #7fb3c9;
+  --boot-edge: #4d7f96;
+  --boot-well: #02131c;
+  --boot-halo: #7fd3ff;
+  --boot-fill: linear-gradient(180deg, #8fe6ff, #1673ad);
+
   /* document surface (styleguide, not the site) */
   --doc-bg: #08121a;
   --doc-bg-2: #050c12;

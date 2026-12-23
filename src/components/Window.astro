@@ -1,6 +1,8 @@
 ---
 import icons from '../data/icons.json';
-import site from '../data/site.es.json';
+import { copy } from '../i18n';
+
+const { site } = copy(Astro.currentLocale);
 
 interface Props {
   title: string;

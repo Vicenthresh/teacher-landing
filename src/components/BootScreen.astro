@@ -1,16 +1,17 @@
 ---
 import BootPanel from './BootPanel.astro';
+import { copy } from '../i18n';
 
 interface Props {
   mode?: 'auto' | 'manual';
 }
 
-// Hidden by default so it costs nothing in LCP/CLS and works without JS.
-// `auto` plays once per session on the real site; the styleguide only plays
-// it when asked, so the design gate stays fast.
+const { site } = copy(Astro.currentLocale);
 const { mode = 'manual' } = Astro.props;
 ---
 
-<div class="boot" data-boot data-boot-mode={mode} hidden>
+<div class="boot" data-boot data-boot-mode={mode} role="status" hidden>
   <BootPanel />
+  <p class="boot__foot">{site.boot.hint}</p>
+  <button class="boot__skip" type="button" data-boot-skip>{site.boot.skip}</button>
 </div>

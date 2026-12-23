@@ -1,5 +1,7 @@
 ---
-import site from '../data/site.es.json';
+import { copy } from '../i18n';
+
+const { site } = copy(Astro.currentLocale);
 
 interface Props {
   /** id of the subtree to skin. Omit for the page-wide switch. */

@@ -1,7 +1,9 @@
 ---
 import Window from '../Window.astro';
 import Garnish from '../Garnish.astro';
-import home from '../../data/home.es.json';
+import { copy } from '../../i18n';
+
+const { home } = copy(Astro.currentLocale);
 
 const { posts } = home;
 ---

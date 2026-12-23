@@ -1,0 +1,96 @@
+{
+  "locale": "en",
+  "brand": "Miss Javi — draft",
+  "description": "English classes online and in person · ESL teacher in Chile (draft)",
+  "skipLink": "Skip to content",
+  "taskbar": {
+    "start": "Start",
+    "navLabel": "Site sections",
+    "tasksLabel": "Open windows",
+    "taskMinimized": "minimised",
+    "nav": [
+      {
+        "label": "Home",
+        "href": "#inicio"
+      },
+      {
+        "label": "Contact",
+        "href": "#contacto"
+      },
+      {
+        "label": "CV",
+        "href": "#cv"
+      },
+      {
+        "label": "Projects",
+        "href": "#proyectos"
+      },
+      {
+        "label": "Blog",
+        "href": "#blog"
+      }
+    ],
+    "soundOn": "Sounds: on",
+    "soundOff": "Sounds: off",
+    "menuHead": "Miss Javi · draft",
+    "menuStyleguide": "Style guide (phase 0, Spanish)",
+    "menuFoot": "Draft · sample content",
+    "langLabel": "Language",
+    "langNames": {
+      "es": "Español",
+      "en": "English"
+    }
+  },
+  "window": {
+    "min": "Minimise window",
+    "max": "Maximise window",
+    "close": "Close window"
+  },
+  "boot": {
+    "title": "MISS JAVI",
+    "line": "Starting desktop…",
+    "foot": "Draft · sample content",
+    "skip": "Skip",
+    "hint": "Click, Esc or Enter to skip"
+  },
+  "ticker": {
+    "label": "Site notices",
+    "items": [
+      "Draft of Miss Javi's site",
+      "Pick your desktop: 90s, XP or Aero",
+      "All text is placeholder",
+      "No prices, photos or real details yet"
+    ]
+  },
+  "counter": {
+    "base": 41,
+    "demo": true,
+    "label": "visitors",
+    "demoNote": "(demo counter)"
+  },
+  "shell": {
+    "windowTitle": "MISS JAVI",
+    "kicker": "Draft · sample content",
+    "heading": "MISS JAVI",
+    "body": "This is a draft with placeholder text to test the retro desktop.",
+    "cta": "See the style guide"
+  },
+  "themes": {
+    "label": "Desktop",
+    "default": "aero",
+    "options": [
+      {
+        "id": "aero",
+        "label": "Aero"
+      },
+      {
+        "id": "xp",
+        "label": "XP"
+      },
+      {
+        "id": "90s",
+        "label": "90s"
+      }
+    ]
+  }
+}

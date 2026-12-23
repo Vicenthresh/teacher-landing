@@ -1,8 +1,9 @@
 import { defineConfig } from 'astro/config';
+import config from './src/data/config.json' with { type: 'json' };
 
 export default defineConfig({
-  // Uncomment once the domain exists (also needed for sitemap + canonical URLs).
-  // site: 'https://teacher-landing.pages.dev',
+  // Placeholder until the real domain exists: edit src/data/config.json.
+  site: config.url,
 
   build: {
     format: 'directory',

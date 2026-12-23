@@ -1,6 +1,8 @@
 {
   "locale": "es",
   "brand": "Miss Javi — borrador",
+  "description": "Clases de inglés online y presenciales · profe de inglés en Chile (borrador)",
+  "skipLink": "Saltar al contenido",
   "taskbar": {
     "start": "Inicio",
     "navLabel": "Secciones del sitio",
@@ -30,10 +32,14 @@
     ],
     "soundOn": "Sonidos: activados",
     "soundOff": "Sonidos: desactivados",
-    "langOff": "English: fase 3",
     "menuHead": "Miss Javi · borrador",
     "menuStyleguide": "Style guide (fase 0)",
-    "menuFoot": "Borrador · contenido de ejemplo"
+    "menuFoot": "Borrador · contenido de ejemplo",
+    "langLabel": "Idioma",
+    "langNames": {
+      "es": "Español",
+      "en": "English"
+    }
   },
   "window": {
     "min": "Minimizar ventana",
@@ -43,7 +49,9 @@
   "boot": {
     "title": "MISS JAVI",
     "line": "Iniciando escritorio…",
-    "foot": "Borrador · contenido de ejemplo"
+    "foot": "Borrador · contenido de ejemplo",
+    "skip": "Saltar",
+    "hint": "Clic, Esc o Enter para saltar"
   },
   "ticker": {
     "label": "Avisos del sitio",
@@ -56,7 +64,9 @@
   },
   "counter": {
     "base": 41,
-    "demo": true
+    "demo": true,
+    "label": "visitantes",
+    "demoNote": "(contador de demostración)"
   },
   "shell": {
     "windowTitle": "MISS JAVI",

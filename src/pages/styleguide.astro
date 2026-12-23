@@ -4,6 +4,7 @@ import Plate from '../components/styleguide/Plate.astro';
 import IngredientDemo from '../components/styleguide/IngredientDemo.astro';
 import BootScreen from '../components/BootScreen.astro';
 import site from '../data/site.es.json';
+import config from '../data/config.json';
 import data from '../data/styleguide.es.json';
 import m from '../data/measurements.json';
 import weight from '../data/weight.json';
@@ -15,7 +16,7 @@ const wide = new Set(['bubbles', 'taskbar', 'drag']);
 const wideTheme = new Set(['mega', 'theme-switch', 'pixel-set', 'badge88', 'construction']);
 ---
 
-<Base title="Style guide — Teacher Landing" description="Puerta de diseño de la Fase 0: ingredientes, cuatro skins, contraste y peso." doc>
+<Base title={`Style guide — ${config.name}`} description="Puerta de diseño de la Fase 0: ingredientes, cuatro skins, contraste y peso." doc>
   <main id="main" class="doc__wrap">
     <header class="doc-head">
       <div class="doc-head__top">

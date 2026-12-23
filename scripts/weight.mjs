@@ -78,6 +78,7 @@ const [atlasXp, atlas98] = atlases;
 
 const pages = {
   '/': page('/'),
+  '/en/': page('/en/'),
   '/styleguide/': page('/styleguide/'),
 };
 
@@ -87,6 +88,7 @@ const cursorTotals = cursors.reduce((a, f) => ({ raw: a.raw + f.raw, gzip: a.gzi
 const rows = [];
 for (const [name, key] of [
   ['/', '/'],
+  ['/en/', '/en/'],
   ['/styleguide/', '/styleguide/'],
 ]) {
   const p = pages[key];

@@ -668,13 +668,17 @@ function playBoot() {
   /* nothing behind the curtain while it is up: keyboard included */
   if (main) main.inert = true;
   bootTimer = window.setTimeout(closeBoot, 1900);
+  boot.querySelector('[data-boot-skip]')?.focus({ preventScroll: true });
   beep('boot');
 }
 
 if (boot) {
   boot.addEventListener('click', closeBoot);
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && !boot.hidden) closeBoot();
+    if ((event.key === 'Escape' || event.key === 'Enter') && !boot.hidden) {
+      event.preventDefault();
+      closeBoot();
+    }
   });
 
   if (boot.dataset.bootMode === 'auto' && !store.session('tl:boot') && !reduceMotion()) {
@@ -684,6 +688,15 @@ if (boot) {
 
 for (const trigger of $$('[data-boot-trigger]')) {
   trigger.addEventListener('click', playBoot);
+}
+
+/* --------------------------------------------------------------- language */
+/* the other locale mirrors the same window ids, so carry the open window over */
+
+for (const link of $$('[data-lang]')) {
+  link.addEventListener('click', () => {
+    if (/^#[\w-]+$/.test(location.hash)) link.hash = location.hash;
+  });
 }
 
 /* ---------------------------------------------------------------- counter */

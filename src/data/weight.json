@@ -1,59 +1,87 @@
 {
-  "generated": "2026-11-18",
+  "generated": "2026-12-23",
   "rows": [
     {
       "item": "/ · HTML",
-      "raw": "20.1 KB",
-      "gzip": "5.2 KB",
+      "raw": "23.9 KB",
+      "gzip": "5.5 KB",
       "budget": "—",
       "over": false
     },
     {
       "item": "/ · CSS",
-      "raw": "45.9 KB",
-      "gzip": "11.5 KB",
+      "raw": "52.5 KB",
+      "gzip": "12.8 KB",
       "budget": "—",
       "over": false
     },
     {
       "item": "/ · JS",
-      "raw": "5.6 KB",
-      "gzip": "2.2 KB",
+      "raw": "12.9 KB",
+      "gzip": "4.3 KB",
       "budget": "—",
       "over": false
     },
     {
       "item": "/ · total HTML+CSS+JS",
-      "raw": "71.6 KB",
-      "gzip": "18.8 KB",
+      "raw": "89.4 KB",
+      "gzip": "22.6 KB",
+      "budget": "≤ 100 KB",
+      "over": false
+    },
+    {
+      "item": "/en/ · HTML",
+      "raw": "23.5 KB",
+      "gzip": "5.4 KB",
+      "budget": "—",
+      "over": false
+    },
+    {
+      "item": "/en/ · CSS",
+      "raw": "52.5 KB",
+      "gzip": "12.8 KB",
+      "budget": "—",
+      "over": false
+    },
+    {
+      "item": "/en/ · JS",
+      "raw": "12.9 KB",
+      "gzip": "4.3 KB",
+      "budget": "—",
+      "over": false
+    },
+    {
+      "item": "/en/ · total HTML+CSS+JS",
+      "raw": "89.0 KB",
+      "gzip": "22.5 KB",
       "budget": "≤ 100 KB",
       "over": false
     },
     {
       "item": "/styleguide/ · HTML",
-      "raw": "101.8 KB",
-      "gzip": "16.1 KB",
+      "raw": "106.9 KB",
+      "gzip": "17.2 KB",
       "budget": "—",
       "over": false
     },
     {
       "item": "/styleguide/ · CSS",
-      "raw": "51.8 KB",
-      "gzip": "13.1 KB",
+      "raw": "58.4 KB",
+      "gzip": "14.5 KB",
       "budget": "—",
       "over": false
     },
     {
       "item": "/styleguide/ · JS",
-      "raw": "5.6 KB",
-      "gzip": "2.2 KB",
+      "raw": "12.9 KB",
+      "gzip": "4.3 KB",
       "budget": "—",
       "over": false
     },
     {
       "item": "/styleguide/ · total HTML+CSS+JS",
-      "raw": "159.1 KB",
-      "gzip": "31.4 KB",
+      "raw": "178.2 KB",
+      "gzip": "36.0 KB",
       "budget": "≤ 100 KB",
       "over": false
     },
@@ -87,15 +115,15 @@
     },
     {
       "item": "Primera carga de / (peor caso)",
-      "raw": "115.8 KB",
-      "gzip": "63.2 KB",
+      "raw": "133.6 KB",
+      "gzip": "67.0 KB",
       "budget": "≤ 350 KB",
       "over": false
     },
     {
       "item": "Primera carga de /styleguide/ (peor caso)",
-      "raw": "208.4 KB",
-      "gzip": "80.8 KB",
+      "raw": "227.5 KB",
+      "gzip": "85.4 KB",
       "budget": "≤ 350 KB",
       "over": false
     }
@@ -112,12 +140,12 @@
   ],
   "assets": {
     "css": [
-      "/_astro/home.DDysHPVB.css"
+      "/_astro/Garnish.B777ucqB.css"
     ],
     "js": [
-      "/_astro/Base.astro_astro_type_script_index_0_lang.CLT2qS9_.js"
+      "/_astro/Base.astro_astro_type_script_index_0_lang.CjmXVlrK.js"
     ]
   },
-  "firstLoadHomeBytes": 64690,
-  "firstLoadBytes": 82754
+  "firstLoadHomeBytes": 68572,
+  "firstLoadBytes": 87409
 }

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-18",
+  "generated": "2026-12-23",
   "rows": [
     {
       "pair": "Aero · Texto · panel",
@@ -1016,6 +1016,42 @@
       "min": "4.5:1",
       "note": "si el contador sobrevive",
       "ratio": "13.11",
+      "aa": "pass"
+    },
+    {
+      "pair": "Arranque · logo",
+      "fg": "#eafaff",
+      "bg": "#03101a",
+      "min": "7:1",
+      "note": "tokens --boot-*",
+      "ratio": "17.95",
+      "aa": "pass"
+    },
+    {
+      "pair": "Arranque · línea",
+      "fg": "#a9d6ea",
+      "bg": "#03101a",
+      "min": "4.5:1",
+      "note": "tokens --boot-*",
+      "ratio": "12.35",
+      "aa": "pass"
+    },
+    {
+      "pair": "Arranque · pie y aviso",
+      "fg": "#7fb3c9",
+      "bg": "#03101a",
+      "min": "4.5:1",
+      "note": "tokens --boot-*",
+      "ratio": "8.41",
+      "aa": "pass"
+    },
+    {
+      "pair": "Arranque · botón saltar",
+      "fg": "#eafaff",
+      "bg": "#02131c",
+      "min": "4.5:1",
+      "note": "tokens --boot-*",
+      "ratio": "17.63",
       "aa": "pass"
     },
     {

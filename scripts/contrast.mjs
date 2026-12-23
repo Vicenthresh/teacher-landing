@@ -216,6 +216,10 @@ for (const skin of SKINS) {
 /* Shared, hard-coded pairs from base.css. */
 const shared = [
   { pair: 'Ambas · dígitos del contador', fg: '#7bedb0', bg: '#02131c', min: 4.5, note: 'si el contador sobrevive' },
+  { pair: 'Arranque · logo', fg: '#eafaff', bg: '#03101a', min: 7, note: 'tokens --boot-*' },
+  { pair: 'Arranque · línea', fg: '#a9d6ea', bg: '#03101a', min: 4.5, note: 'tokens --boot-*' },
+  { pair: 'Arranque · pie y aviso', fg: '#7fb3c9', bg: '#03101a', min: 4.5, note: 'tokens --boot-*' },
+  { pair: 'Arranque · botón saltar', fg: '#eafaff', bg: '#02131c', min: 4.5, note: 'tokens --boot-*' },
   { pair: 'Ambas · anillo de foco', fg: '#0b4a6b', bg: '#f7fcff', min: 3, note: 'contraste no textual, 3:1' },
 ];
 
