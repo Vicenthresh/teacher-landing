@@ -8,12 +8,8 @@
  */
 
 import { readFileSync, existsSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
-import { dirname, resolve } from 'node:path';
-
-const here = dirname(fileURLToPath(import.meta.url));
-const root = resolve(here, '..');
-const dist = resolve(root, 'dist');
+import { resolve } from 'node:path';
+import { root, dist, requireAsset } from './dist.mjs';
 
 const LOCALES = { '/': 'es', '/en/': 'en' };
 const homeFiles = Object.keys(LOCALES).map((url) => [url, resolve(dist, url.slice(1), 'index.html')]);
@@ -200,8 +196,8 @@ for (const id of wanted) {
    prefers-reduced-motion: no-preference, and a reduce block exists --- */
 
 let reduceBlock = false;
-function motionCheck(cssFile) {
-  const css = read(cssFile).replace(/\/\*[\s\S]*?\*\//g, '');
+function motionCheck(source) {
+  const css = source.replace(/\/\*[\s\S]*?\*\//g, '');
   const stack = [];
   let start = 0;
   let found = 0;
@@ -229,9 +225,19 @@ function motionCheck(cssFile) {
   return found;
 }
 
-const cssFiles = [...new Set([...homeFiles.map(([, file]) => file), guideFile].flatMap((file) =>
-  [...read(file).matchAll(/<link[^>]+rel="stylesheet"[^>]+href="([^"]+)"/g)].map((m) => resolve(dist, m[1].slice(1)))))];
-const motions = cssFiles.reduce((n, file) => n + motionCheck(file), 0);
+const pageFiles = [...homeFiles, ['/styleguide/', guideFile]];
+const cssFiles = new Set();
+const sources = [];
+for (const [url, file] of pageFiles) {
+  const html = read(file);
+  for (const m of html.matchAll(/<link[^>]+rel="stylesheet"[^>]+href="([^"]+)"/g)) {
+    const css = requireAsset(m[1], url, fail);
+    if (css) cssFiles.add(css);
+  }
+  for (const m of html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)) sources.push(m[1]);
+  for (const m of html.matchAll(/\sstyle=(?:"([^"]*)"|'([^']*)')/g)) sources.push(`[style]{${m[1] ?? m[2]}}`);
+}
+const motions = [...[...cssFiles].map(read), ...sources].reduce((n, css) => n + motionCheck(css), 0);
 if (!reduceBlock) fail('motion: no prefers-reduced-motion: reduce block in the built CSS');
 summaries.push(`${motions} guarded animations/transitions`);
 

@@ -9,12 +9,8 @@
 
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
-import { fileURLToPath } from 'node:url';
-import { dirname, resolve } from 'node:path';
-
-const here = dirname(fileURLToPath(import.meta.url));
-const root = resolve(here, '..');
-const dist = resolve(root, 'dist');
+import { resolve } from 'node:path';
+import { root, dist, requireAsset } from './dist.mjs';
 
 if (!existsSync(resolve(dist, 'index.html'))) {
   console.error('dist/ is missing. Run `pnpm build` first.');
@@ -25,9 +21,10 @@ const KB = 1024;
 const fmt = (bytes) => `${(bytes / KB).toFixed(1)} KB`;
 const gzip = (buffer) => gzipSync(buffer, { level: 9 }).length;
 
-function assetSize(url) {
-  const file = resolve(dist, url.replace(/^\//, ''));
-  if (!existsSync(file)) return 0;
+const missing = [];
+function assetSize(url, page) {
+  const file = requireAsset(url, page, (message) => missing.push(message));
+  if (!file) return { raw: 0, gzip: 0 };
   const buffer = readFileSync(file);
   return { raw: buffer.length, gzip: gzip(buffer) };
 }
@@ -37,23 +34,16 @@ function page(url) {
   const css = [...html.matchAll(/<link[^>]+rel="stylesheet"[^>]+href="([^"]+)"/g)].map((m) => m[1]);
   const js = [...html.matchAll(/<script[^>]+src="([^"]+)"/g)].map((m) => m[1]);
 
-  const sum = { raw: 0, gzip: 0 };
-  for (const href of [...css, ...js]) {
-    const size = assetSize(href);
-    sum.raw += size.raw;
-    sum.gzip += size.gzip;
-  }
-
   return {
     html: { raw: Buffer.byteLength(html), gzip: gzip(Buffer.from(html)) },
     css,
     js,
     cssSize: css.reduce((acc, href) => {
-      const size = assetSize(href);
+      const size = assetSize(href, url);
       return { raw: acc.raw + size.raw, gzip: acc.gzip + size.gzip };
     }, { raw: 0, gzip: 0 }),
     jsSize: js.reduce((acc, href) => {
-      const size = assetSize(href);
+      const size = assetSize(href, url);
       return { raw: acc.raw + size.raw, gzip: acc.gzip + size.gzip };
     }, { raw: 0, gzip: 0 }),
   };
@@ -81,6 +71,12 @@ const pages = {
   '/en/': page('/en/'),
   '/styleguide/': page('/styleguide/'),
 };
+
+if (missing.length) {
+  console.error(`measure:weight · ${missing.length} missing asset${missing.length === 1 ? '' : 's'}`);
+  for (const message of [...new Set(missing)]) console.error(`  ✗ ${message}`);
+  process.exit(1);
+}
 
 const fontTotals = fonts.reduce((a, f) => ({ raw: a.raw + f.raw, gzip: a.gzip + f.gzip }), { raw: 0, gzip: 0 });
 const cursorTotals = cursors.reduce((a, f) => ({ raw: a.raw + f.raw, gzip: a.gzip + f.gzip }), { raw: 0, gzip: 0 });
@@ -171,8 +167,9 @@ rows.push({
   over: firstLoad > 350 * KB,
 });
 
+const out = process.env.WEIGHT_OUT ?? resolve(root, 'src/data/weight.json');
 writeFileSync(
-  resolve(root, 'src/data/weight.json'),
+  out,
   JSON.stringify(
     {
       generated: new Date().toISOString().slice(0, 10),
@@ -194,5 +191,5 @@ for (const row of rows) {
 }
 
 const failures = rows.filter((row) => row.over);
-console.log(`\n${failures.length} ítems sobre presupuesto · escrito src/data/weight.json`);
+console.log(`\n${failures.length} ítems sobre presupuesto · escrito ${out === resolve(root, 'src/data/weight.json') ? 'src/data/weight.json' : out}`);
 if (failures.length) process.exit(1);
