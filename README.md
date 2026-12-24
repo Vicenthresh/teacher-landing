@@ -9,16 +9,18 @@ The design brief, budget, traps and phases live in the vault:
 
 **Phase 0 (style gate) is built** — see [`docs/phase-0.md`](docs/phase-0.md) for
 the measurements, the verdict and the blocked decisions. A **draft home page**
-now lives on `/` with placeholder content ("Miss Javi"): hero, contact chat,
-CV, projects, blog and an old-internet footer, plus a taskbar theme switcher
-(Aero / XP / 90s) with one animated backdrop per skin. Real content is
-Phase 2.
+now lives on `/` (Spanish) and `/en/` (English) with placeholder content
+("Miss Javi"): a no-scroll desktop where icons open draggable windows (hero,
+contact chat, CV, projects, blog), a taskbar with one button per open window,
+a theme switcher (Aero / XP / 90s) with one animated backdrop per skin, and an
+ES/EN switch. Real content is Phase 2.
 
 ## Screenshots
 
 The home page draft (`/`), placeholder copy only. The theme switcher in the
 taskbar tray moves the desktop between the three page skins; the boot screen
-plays once per session and these shots show the settled desktop.
+plays once per session and these shots show the settled desktop. On a phone
+the icon grid is the resting state and a window opens as a full-screen sheet.
 
 | `/` — Aero (default: koi pond under a dot matrix) | `/` — XP (hill and clouds) |
 | --- | --- |
@@ -45,29 +47,40 @@ pnpm build            # astro check && astro build
 pnpm preview          # production build, for Lighthouse
 
 pnpm measure:contrast # WCAG audit → src/data/contrast.json (exits 1 on failure)
-pnpm measure:weight   # gzip weight from dist/ → src/data/weight.json
-pnpm measure          # build + both
+pnpm measure:weight   # gzip weight from dist/ → src/data/weight.json (exits 1 over budget)
+pnpm check:desk       # structural gate on dist/: windows, icons, lang/hreflang, og, reduced motion
+pnpm measure          # build + contrast + weight + check:desk (the full gate)
+
+pnpm icons            # rebuild the icon atlases from .assets/ (Python + Pillow)
+pnpm og               # rebuild public/og/{es,en}.png (needs rsvg-convert)
 ```
+
+System node may be broken on the dev machine: `export PATH="$HOME/.local/node/bin:$PATH"` first.
 
 ## Structure
 
 ```
 src/
-  components/           Window, Sky, Taskbar, Ticker, VisitorCounter, Boot*
-    sections/           Hero, Contact, Cv, Projects, Blog (draft home)
+  components/           Home (the page), Desktop + DeskIcon, Window, Taskbar,
+                        ThemeSwitch, Backdrop, Boot*, Garnish, Ticker, VisitorCounter
+    sections/           Hero, Contact, Cv, Projects, Blog, Testimonials (hidden until real)
     styleguide/         Plate + IngredientDemo
-  data/                 UI copy, home copy, styleguide copy, generated measurements
-  layouts/Base.astro    head, meta, skin head script, SVG sprite, styles
-  pages/index.astro      the draft home (`/`): Miss Javi, sections, theme switcher
+  data/                 copy (*.es.json / *.en.json), config.json, icons.json, generated measurements
+  i18n.ts               copy(locale), localePath, testimonials gate
+  layouts/Base.astro    head, meta, canonical/hreflang/og, skin head script, SVG sprite
+  pages/index.astro      `/` (ES) → Home; pages/en/index.astro is `/en/`
   pages/styleguide.astro  the design gate: plates, ingredients, themes §05, numbers
-  scripts/desktop.js    drag, window controls, start menu, boot, sound, skin switch
+  scripts/desktop.js    window manager, icons, keyboard move, taskbar, start menu, boot, sound, skins
   styles/tokens.css     aero + y2k + xp + 90s skins
   styles/base.css       every ingredient + the home sections, token-driven
   cursors/              SVG sources for the PNG cursors in public/
 public/
   fonts/                Silkscreen 400/700, Latin subset + OFL licence
   cursors/              32 px PNG cursors
-scripts/                contrast + weight reports
+  icons/                xp.webp + 98.webp atlases, NOTICE.txt
+  og/                   es.png + en.png share cards
+scripts/                contrast, weight, desk-check, icons, og
+docs/desktop.md         the desk decisions record
 docs/phase-0.md         the Phase 0 record
 docs/screenshots/       README captures (home + styleguide)
 ```

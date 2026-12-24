@@ -2,6 +2,11 @@
 
 Copied verbatim from the session plan so it survives when SESSION.md is deleted.
 
+**Status (2026-12-24).** Six icons ship: inicio, contacto, cv, proyectos, blog and the
+styleguide shortcut, plus `testimonios` once real entries exist. Pantalla, Léeme and
+Papelera (session task T6) are not built; their atlas cells exist. Since the plan, windows
+also got a keyboard move button and keep their dragged position for the browser session.
+
 ## Decisions
 Builders read this section. F1 copies it to docs/desktop.md so it survives when SESSION.md is deleted.
 
